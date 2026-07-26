@@ -1,5 +1,5 @@
 ---
-name: taotie-cli
+name: taotie-cli-skill
 version: 2.1
 description: 使用 taotie-cli 统一操作项目分析、任务编排、服务器纳管、模板管理，以及本地执行会话。适用于本地研发工作流中的“查项目、排任务、看部署、驱动执行、回看历史、按模板创建项目”等场景。
 ---
