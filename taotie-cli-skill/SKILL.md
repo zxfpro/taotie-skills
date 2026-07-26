@@ -299,7 +299,7 @@ taotie-cli template init --path ~/workspaces/my-app
 - `template create` 会从后端模板登记里读取 `repo_url`，然后在本地执行 `git clone`
 - `template check` 会检查模板仓库里是否具备 `.template-ai-mode.toml`，并校验当前配置流规范
 - 创建完成后会自动移除新项目里的 `.git`
-- 新模板不再要求 `scripts/` 或 `scripts/init.sh`；必须存在 `.template-ai-mode.toml`
+- 新模板要求 存在 `.template-ai-mode.toml`
 - `template init` 默认按 `.template-ai-mode.toml` 执行配置流初始化，是模板创建后进入业务项目的正式入口
 - `template init` 默认会把初始化后的项目自动登记到 `project list`；如果不希望登记，可显式传 `--no-register-project`
 - 是否依赖环境变量 `GITEE_PAT` 由 `.template-ai-mode.toml` 的 `[init]` 配置决定；多数需要创建并推送 Gitee 仓库的模板仍应配置或传入 token
