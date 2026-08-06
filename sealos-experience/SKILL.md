@@ -167,6 +167,8 @@ Sealos Cloud 实战经验索引，按使用场景组织。每个场景记录完�
 - **更新镜像不换域名**：用 `kubectl set image sts <app> <app>=<新镜像>`，不要删 Instance 重建
 - **镜像名重复**：Sealos UI 填镜像名时不要带仓库地址前缀，否则变成 `ccr.ccs.tencentyun.com/ccr.ccs.tencentyun.com/...`
 - **ConfigMap 不被 Template API 支持**：`volumes.configMap` 声明在 Template API 里不生效，改用环境变量 + entrypoint 写文件
+- **创建实例必须改名**：从模板创建新实例时，必须修改 `metadata.name`、`app_name`、`app_host`、`title` 等字段为唯一名称。直接用模板默认名会报 409（Instance already exists）
+- **遇到同名 Instance 不能直接删除重建**：如果已有同名实例正在运行（特别是别人在用的生产实例），**绝对不能直接 `delete instances.app.sealos.io <name>`**。正确做法是换一个新名字部署，或者先确认该实例确实可以删除后再操作。误删正在使用的实例会导致数据丢失、服务中断
 
 ---
 
